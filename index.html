@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Azrie Game Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm, minimal developer portfolio that lets the game screenshots carry the colour
+   IDEA a clean studio credits page: white space, hairline rules, one line of type per idea
+   PICTURE the screenshots themselves, large, with a quiet row of the five game icons in the hero
+   COLOUR white ground, near-black ink, grey hairlines, one blue accent for links and the active tab
+   TYPE Inter Tight for headings + Inter for text
+   LAYOUT laptop: wide left-aligned hero, then games as full-width rows (text left, shots right); phone: one column */
+:root{color-scheme:light;--ink:#111214;--mute:#6b6e76;--bg:#ffffff;--line:#e7e8ec;--soft:#f7f7f8;--acc:#2563eb}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spacing:-.02em}
+.wrap{max-width:1120px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px max(5vw,16px)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#fff;z-index:6}
+.nav .wrap{display:flex;gap:6px 24px;align-items:center;flex-wrap:wrap}
+.nav b{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;font-size:16px;margin-right:auto}
+.nav a{text-decoration:none;font-size:14px;color:var(--mute)}
+.nav a:hover{color:var(--ink)}
+.hero{padding-top:clamp(56px,9vw,128px)}
+.hero .wrap{display:block}
+.award{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);text-decoration:none}
+.award i{font-style:normal;color:#d4a017}
+a.award:hover{color:var(--ink)}
+h1{font-size:clamp(44px,7vw,84px);line-height:1;margin:18px 0 18px;max-width:14ch}
+.role{font-size:clamp(19px,2vw,22px);margin:0 0 10px;font-weight:500}
+.pitch{font-size:17px;max-width:58ch;margin:0 0 28px;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:500;font-size:15px;padding:10px 16px;border:1px solid var(--line);border-radius:8px;background:#fff;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--ink)}
+.btn.go{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.go:hover{background:#2b2d33}
+.btn.y{background:#fff}
+.stickers{display:flex;gap:12px;margin-top:clamp(40px,6vw,72px);flex-wrap:wrap}
+.stickers a{width:64px;height:64px;border-radius:14px;overflow:hidden;border:1px solid var(--line);display:block;transition:transform .15s}
+.stickers a:hover{transform:translateY(-3px)}
+.stickers img{display:block;width:100%;height:100%;object-fit:cover}
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;margin-bottom:32px}
+.sec-h h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin:0}
+.sec-h p{margin:0;color:var(--mute);max-width:48ch;font-size:15px}
+#games{border-top:1px solid var(--line);scroll-margin-top:56px}
+.game{--c:#999;border-top:1px solid var(--line);padding-top:36px;margin-bottom:56px}
+.ghead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin-bottom:22px}
+.ghead img{width:56px;height:56px;border-radius:12px;display:block;border:1px solid var(--line)}
+.ghead h3{margin:0;font-size:clamp(22px,2.6vw,28px);line-height:1.15}
+.tags{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px}
+.tag{font-size:13px;color:var(--mute)}
+.tag.hl{color:var(--ink);font-weight:500}
+.tag.hl::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:1px}
+.gbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px)}
+.hook{font-size:17px;margin:0 0 18px;line-height:1.55}
+.built h4{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.built ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.built li{position:relative;padding-left:18px;font-size:15px;color:#33353b}
+.built li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:1px;background:var(--ink)}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.gal figure{margin:0;cursor:zoom-in}
+.gal figure:first-child{grid-column:1/-1}
+.gal img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--soft)}
+.gal figcaption{font-size:13px;padding-top:6px;color:var(--mute)}
+.skills{border-top:1px solid var(--line)}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.sk{padding:22px 24px 22px 0;border-bottom:1px solid var(--line)}
+.sk h3{margin:0 0 6px;font-size:17px}
+.sk p{margin:0;font-size:15px;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:24px;font-size:14px;color:var(--mute)}
+.tools span{white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.tl li{position:relative;padding:0 0 28px 28px}
+.tl li::before{content:"";position:absolute;left:4px;top:7px;width:9px;height:9px;transform:translateX(-50%);border-radius:50%;background:#fff;border:1.5px solid var(--ink);box-sizing:border-box}
+.tl li.now::before{background:var(--ink)}
+.tl b{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;font-size:17px;display:block;line-height:1.3}
+.tl small{color:var(--mute);font-size:13px}
+.tl p{margin:4px 0 0;font-size:15px;color:#33353b}
+.contact{background:var(--soft);border-top:1px solid var(--line)}
+.contact h2{font-size:clamp(32px,5vw,56px);margin:0 0 10px;line-height:1.05}
+.contact p{color:var(--mute)}
+.cgrid{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.cgrid .btn{overflow-wrap:anywhere}
+.foot{font-size:13px;margin-top:40px}
+[hidden]{display:none!important}
+.tabs{display:inline-flex;gap:28px;margin-bottom:36px;border-bottom:1px solid var(--line)}
+.tab{font:500 17px/1 Inter,sans-serif;color:var(--mute);background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:0 0 14px;cursor:pointer;display:flex;align-items:baseline;gap:8px}
+.tab small{font-size:13px;color:var(--mute)}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--ink);border-bottom-color:var(--ink)}
+.tab:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:2px}
+.ti{display:none}
+.mark{width:56px;height:56px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);display:grid;place-items:center;font:600 24px "Inter Tight",Inter,sans-serif}
+.gbody.one{grid-template-columns:minmax(0,1fr)}
+.gbody.one .built ul{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));column-gap:32px}
+#award{border-top:1px solid var(--line)}
+.awgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.cert{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:zoom-in}
+.cert img{display:block;width:100%}
+#experience{border-top:1px solid var(--line)}
+.lb{position:fixed;inset:0;background:rgba(255,255,255,.96);display:grid;place-items:center;padding:16px;z-index:9;cursor:zoom-out}
+.lb img{max-width:100%;max-height:84vh;border-radius:10px}
+.lb p{color:var(--mute);text-align:center;margin:10px 0 0;font-size:14px}
+@media(max-width:860px){.gbody,.two,.awgrid{grid-template-columns:minmax(0,1fr)}.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.sgrid{grid-template-columns:minmax(0,1fr)}.ghead{grid-template-columns:auto minmax(0,1fr)}.ghead .btn{grid-column:1/-1;justify-content:center}.ghead img,.mark{width:48px;height:48px}.nav a.x{display:none}.stickers a{width:52px;height:52px}.tabs{gap:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* a little colour, still minimal */
+:root{--acc:#2563eb;--acc-soft:#eef4ff;--sun:#f5b301;--sun-soft:#fff8e6;--mint:#16a34a}
+.hero{background:linear-gradient(180deg,#eef4ff 0%,#f7f3ff 60%,#fff 100%)}
+.award i{color:var(--sun)}
+h1 span{color:var(--acc)}
+.btn.go{background:var(--acc);border-color:var(--acc)}
+.btn.go:hover{background:#1d4ed8}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.go:hover{color:#fff}
+.nav a:hover{color:var(--acc)}
+.tab.on{border-bottom-color:var(--acc)}
+.tab.on small{color:var(--acc)}
+.game{border-top:3px solid var(--c)}
+.built h4{color:var(--c)}
+.built li::before{background:var(--c);height:2px;top:10px}
+.ghead .btn:hover{border-color:var(--c);color:var(--c)}
+.sk{position:relative;padding-left:22px}
+.sk::before{content:"";position:absolute;left:0;top:30px;width:8px;height:8px;border-radius:50%;background:var(--k,#2563eb)}
+.sk:nth-child(1){--k:#7b4dff}.sk:nth-child(2){--k:#16a34a}.sk:nth-child(3){--k:#2563eb}.sk:nth-child(4){--k:#f5b301}.sk:nth-child(5){--k:#e0283f}.sk:nth-child(6){--k:#ff7a1a}
+#award{background:var(--sun-soft)}
+#award .award{color:#9a6b00;font-weight:500}
+.tl li.now::before{background:var(--mint);border-color:var(--mint)}
+.contact{background:var(--acc-soft)}
+.contact h2{color:var(--acc)}
+.px img,img.px{image-rendering:pixelated}
+.btn.more{margin-top:22px}
+.tlink{text-decoration:none}.tlink:hover{color:var(--c)}
+.detail{position:fixed;inset:0;z-index:8;background:#fff;overflow-y:auto;overscroll-behavior:contain}
+.dbar{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) max(5vw,16px) 10px}
+.dbar b{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbody{max-width:1120px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px) 96px}
+.dhero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(20px,3vw,36px);border-radius:16px;background:var(--soft);border-top:3px solid var(--c);margin-bottom:56px}
+.dhero.dark{background:#12121a;color:#f2f2f5}.dhero.dark p,.dhero.dark .tag{color:#b9b9c6}.dhero.dark .tag.hl{color:#fff}
+.dlogo[src*="jiro"]{max-height:220px}
+.dlogo{width:100%;max-height:320px;background:#fff;object-fit:contain;border-radius:10px}
+.dhero h2{font-size:clamp(30px,4vw,46px);margin:0 0 6px;line-height:1.05}
+.dhero p{margin:16px 0 20px;color:var(--mute)}
+.dsec{border-top:1px solid var(--line);padding-top:28px;margin-bottom:48px}
+.dsec h3{font-size:clamp(22px,2.6vw,28px);margin:0 0 6px;color:var(--c)}
+.dsec>p{margin:0 0 18px;color:var(--mute);max-width:64ch}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:14px}
+.dm{margin:0}.dm.wide{grid-column:1/-1}
+.dm.zoom{cursor:zoom-in}
+.dm img,.dm video{display:block;width:100%;border-radius:10px;background:var(--soft)}
+.dm img{aspect-ratio:4/3;object-fit:contain;border:1px solid var(--line)}
+.dm.wide img{aspect-ratio:auto;max-height:560px}
+.dm video{aspect-ratio:16/9;background:#000}
+.dm.pxd img,.dlogo.pxd{image-rendering:pixelated;background:#1f262c}
+.dm figcaption{font-size:13px;color:var(--mute);padding-top:6px}
+.lb{z-index:9}
+@media(max-width:760px){.dhero{grid-template-columns:minmax(0,1fr)}.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.gal figure.px img{object-fit:contain;background:#1f262c}
+.tabs{display:inline-flex;gap:6px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--soft);margin-bottom:36px}
+.tab{font:600 18px/1 Inter,sans-serif;color:var(--ink);padding:12px 22px;border:0;border-radius:10px;margin:0;background:transparent;align-items:center;gap:10px}
+.tab small{font:600 12px/1 Inter,sans-serif;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 8px}
+.tab:hover{background:#fff;color:var(--acc)}
+.tab.on{background:var(--acc);color:#fff;border:0;box-shadow:0 2px 8px rgba(37,99,235,.25)}
+.tab.on small{background:rgba(255,255,255,.2);border-color:transparent;color:#fff}
+@media(max-width:600px){.tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}.tab{justify-content:center;padding:12px 10px;font-size:17px}}
+</style>
+<meta property="og:title" content="Muhammad Azrie | Game Developer">
+<meta property="og:image" content="thumb.jpg">
+<style>body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap"><b>Azrie Yusof</b><a href="#roblox">Roblox</a><a href="#unity">Unity</a><a class="x" href="#award">Award</a><a class="x" href="#skills">Skills</a><a class="x" href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <a class="award" href="#award"><i>★</i>Best Project Award · UniKL MIIT 2026</a>
+      <h1>Muhammad <span>Azrie</span></h1>
+      <p class="role">Roblox Game Developer · Luau &nbsp;|&nbsp; also Unity &amp; C#</p>
+      <p class="pitch">I design and build complete Roblox games on my own: gameplay systems, AI, maps, UI and the progression that keeps players coming back. Based in Malaysia.</p>
+      <div class="btns">
+        <a class="btn go" href="#games">See my games</a>
+        <a class="btn y" href="Azrie-Yusof-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        <a class="btn" href="#contact">Contact me</a>
+      </div>
+    </div>
+    <div class="stickers" id="stickers"></div>
+  </div>
+</header>
+
+<main class="band" id="games">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Choose engine">
+      <button class="tab on" role="tab" aria-selected="true" data-p="roblox"><span class="ti r">R</span>Roblox<small>5 games</small></button>
+      <button class="tab" role="tab" aria-selected="false" data-p="unity"><span class="ti u">U</span>Unity<small>3 games</small></button>
+    </div>
+    <div class="sec-h"><h2 id="plat-t">Released Roblox games</h2><p id="plat-s">Each game is live on Roblox: hit Play to try it and see its real visits and ratings.</p></div>
+    <div id="gamelist"></div>
+    <div id="unitylist" hidden></div>
+  </div>
+</main>
+
+<section class="band skills" id="skills">
+  <div class="wrap">
+    <div class="sec-h"><h2>What I build</h2></div>
+    <div class="sgrid">
+      <div class="sk"><h3>Gameplay systems</h3><p>Combat, abilities and ultimates, wave spawners, bosses, puzzles, building and placement grids.</p></div>
+      <div class="sk"><h3>AI &amp; NPCs</h3><p>AI villains and bots, zombie hordes, park visitors with needs and moods, chase and flee behaviour.</p></div>
+      <div class="sk"><h3>Multiplayer</h3><p>Parties and matchmaking, races and team modes, private rooms with MemoryStore, bots that fill empty slots.</p></div>
+      <div class="sk"><h3>Saving &amp; progression</h3><p>DataStores, levels and XP, skill trees, rebirth, daily streaks, quests, offline earnings, leaderboards.</p></div>
+      <div class="sk"><h3>Monetisation &amp; live ops</h3><p>Game passes, developer products, battle pass, shops, live configs, A/B tests and analytics funnels.</p></div>
+      <div class="sk"><h3>Worlds, UI &amp; feel</h3><p>Maps and levels, menus and HUDs, cutscenes, VFX, animation, sound and day/night weather.</p></div>
+    </div>
+    <div class="tools"><span>Roblox Studio</span><span>Luau</span><span>Unity</span><span>C#</span><span>Blender</span><span>Premiere Pro</span><span>CapCut</span><span>LMMS</span><span>Malay &amp; English</span></div>
+  </div>
+</section>
+
+<section class="band" id="award">
+  <div class="wrap awgrid">
+    <figure class="cert" title="Click to enlarge"><img src="img/award-cert.jpg" alt="Certificate of Achievement: Best Project Awards, Bachelor of Game Development Technology (Hons), UniKL MIIT"></figure>
+    <div>
+      <span class="award">Achievement</span>
+      <h2 style="font-size:clamp(30px,4vw,44px);line-height:1.05;margin:14px 0 10px">Best Project Award</h2>
+      <p style="font-size:17px;font-weight:500;margin:0 0 10px">Bachelor of Game Development Technology (Hons), UniKL MIIT</p>
+      <p style="margin:0 0 10px">Awarded at the FYP Innovation Showcase 2025, held 14–15 January 2026, for our final year project <a href="#unity">Jiro: Whiskerbound Odyssey</a>.</p>
+      <p style="margin:0">Presented to Muhammad Azrie bin Mohd Yusof, Siti Nuraisyah binti Shaifol Hadi and Ana Baidza binti Abu Bakar.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="band" id="experience">
+  <div class="wrap two">
+    <div>
+      <div class="sec-h"><h2>Experience</h2></div>
+      <ul class="tl">
+        <li class="now"><small>Current · Part-time</small><b>Roblox Game Developer, Synergy Game Dev</b><p>Script gameplay and game systems in Luau, design and build levels, and create UI and game feel. Shipped Sheriff vs Zombies, Villain Survival and How To Code.</p></li>
+        <li><small>Aug – Dec 2026 · Internship</small><b>Game Development Intern, Goolee Sdn. Bhd.</b><p>Built Ventura Goolee in Unity and then on Roblox, wrote Unity workshop modules in English and Malay, and designed esport and event material.</p></li>
+        <li><small>2023 · Internship</small><b>Video Editor &amp; Content Creator, Parfex Malaysia</b><p>Produced and edited promotional and short-form social videos in Premiere Pro and CapCut.</p></li>
+      </ul>
+    </div>
+    <div>
+      <div class="sec-h"><h2>Education</h2></div>
+      <ul class="tl">
+        <li><small>2023 – 2026</small><b>Bachelor of Game Development Technology (Hons)</b><p>UniKL MIIT · Best Project Award for the final year project</p></li>
+        <li><small>2020 – 2023</small><b>Diploma in Multimedia</b><p>UniKL MIIT</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Let's make a game</h2>
+    <p style="max-width:56ch;margin:0">Looking for a Roblox scripter or full game developer? I'm open to full-time roles and projects.</p>
+    <div class="cgrid">
+      <a class="btn y" href="mailto:azrieyusof71@gmail.com">azrieyusof71@gmail.com</a>
+      <a class="btn" href="tel:+60105246478">+60 10-524 6478</a>
+      <a class="btn" href="https://azrie-sandwich.itch.io" target="_blank" rel="noopener">itch.io ↗</a>
+      <a class="btn" href="Azrie-Yusof-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+    <p class="foot">Muhammad Azrie bin Mohd Yusof · Malaysia · Screenshots captured from the live games in Roblox Studio.</p>
+  </div>
+</footer>
+
+<div class="detail" id="detail" hidden role="dialog" aria-modal="true" aria-labelledby="dt-title">
+ <div class="dbar"><a class="btn" id="dt-back" href="#unity">← Back</a><b id="dt-name"></b><span></span></div>
+ <div class="dbody" id="dt-body"></div>
+</div>
+
+<div class="lb" id="lb" hidden><div><img id="lbi" alt=""><p id="lbc"></p></div></div>
+
+<script>
+{
+const G=[
+ {id:'vg',name:'Ventura Goolee: Puzzle Park Tycoon',c:'#7b4dff',place:111488127190845,tags:[['Solo','hl'],['Goolee internship'],['Puzzle tycoon']],
+  hook:'Build your own theme park by solving Goolee puzzles. Six puzzle attractions based on real Goolee products earn the coins that grow your island.',
+  built:['Park building: path grid, item placing, island expansion and rideable rides (Ferris wheel, coaster, drop tower)','NPC visitors who arrive by water taxi, walk the paths, use rides and stalls, show moods and pay the owner','Six puzzle attractions (Classic, Maze, Wall, Robo, MCO, Aqua) with race-a-friend and 1–4 player team modes','Rebirth, offline earnings, quests, eggs and critters, global leaderboards, live configs with A/B tests','A day/night cycle with weather, boats between islands, and a Studio tool that films the trailer automatically'],
+  shots:[['vg-park-aerial','A built park seen from above'],['vg-attractions','Robo, Aqua, Wall and Classic attractions'],['vg-carousel','Carousel, gate and Goolee Wheel']]},
+ {id:'svz',name:'Sheriff vs Zombies: Wave Survival',c:'#ff7a1a',place:139516463297946,tags:[['Solo','hl'],['Co-op shooter']],
+  hook:'Grab your revolver, Sheriff. Team up and survive 15 waves of zombies, mini bosses and a final boss across four themed maps.',
+  built:['Wave spawner with themed enemies and four final bosses with cutscenes','Nine Sheriff classes, each with a special ability and an Ultimate','Party system with map preview and Easy, Normal, HOARD and Endless modes with a leaderboard','Headshot crits, slide movement, perk picks between waves, lives, revive and spectate','Gun skins with effects, Sheriff Pass, daily spin and login streak, mobile controls'],
+  shots:[['svz-horde','A zombie wave in Zombie Forest'],['svz-colosseum-select','The Colosseum map preview with its crowd'],['svz-kingdom-castle','Zombie Kingdom castle']]},
+ {id:'vs',name:'Villain Survival',c:'#e0283f',place:115895326175758,tags:[['Built everything except UI','hl'],['UI by a friend'],['Asymmetric horror']],
+  hook:'One player is the villain, everyone else must survive the night, find the potions and escape the city.',
+  built:['Three villains with their own move sets: Absolute, SCP-096 and ManSpider','Seven survivors, objectives (potions, lab, forest beacons), containment pods, carrying and rescue','An AI villain for solo rooms and AI survivor bots that flee, do objectives and run for exits','Two maps (night city and Hollow Pines forest), hiding spots, traps, noise and skill checks','Character rigs and animations, VFX, DataStores, skill tree, game passes and a paid revive'],
+  shots:[['vs-villains','The three villains'],['vs-survivors','The seven survivors'],['vs-hollowpines','Hollow Pines: the crashed plane']]},
+ {id:'htc',name:'How To Code',c:'#ff4b5c',place:137398017185004,tags:[['Solo','hl'],['Learn-to-code game']],
+  hook:'Type real Luau code on the left and watch your game build itself on the right, coached by Byte the robot.',
+  built:['A safe sandbox that runs players’ real Luau code with whitelisted globals and proxied objects','Tycoon and Shooter tracks across Beginner, Intermediate and Advanced, checked lesson by lesson on the server','Lessons from variables and loops up to OOP, DataStores, raycasting and client/server RemoteEvents','Lava Quiz: an 8-player multiplayer quiz with private rooms and a weekly leaderboard','Stickers, Bug Hunt, daily rewards, a cheat sheet and saved progress for every lesson'],
+  shots:[['htc-pizza-lesson','A Pizza Factory lesson running'],['htc-boss-lesson','Coding the boss fight'],['htc-home','Home menu']]},
+ {id:'titc',name:'Type It to Cross It',c:'#1aa3ff',place:75741322702312,tags:[['Solo','hl'],['Word builder']],
+  hook:'Type any word and it builds itself brick by brick. A bridge gets you across; a dragon carries you over in style.',
+  built:['Word-to-build system with filtering, brick-by-brick animation, 1–3 star ratings and funny reactions','Four worlds: Cross It, Brick Battle, Monster Battle with a type chart, and Escape! chase courses','PvP Brick Duel (1v1 and 2v2) with bots that fill empty slots','Word Book collection, coin shop and cosmetics, daily quests and Word of the Day, badges and leaderboards'],
+  shots:[['titc-dragon','Riding a typed DRAGON over the lava'],['titc-robot-vs-kraken','Monster Battle: ROBOT vs the Kraken'],['titc-wall','Brick Battle: a WALL stops the boulder']]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const U=[
+ {id:'slime',name:'Slimecast',c:'#8b5cf6',icon:true,pixel:true,more:true,tags:[['UMPSA x Huawei competition 2026','hl'],['2D pixel-art action'],['Android · online co-op']],
+  hook:'Play a little slime wizard from the Sewer: dive into dungeons with elemental magic, vacuum up the loot, then come home to craft, sell it at your own market stall and grow stronger.',
+  built:['Seven slime forms (Normal plus Fire, Thunder, Ice, Dark, Light, Earth), two carried per run, each with its own attack and four upgrade tiers','Dungeon of hand-designed rooms in random order: traps, crates, perk totems, a minimap and a two-phase Queen Bat boss','Loot economy: vacuum loot into a limited belly, craft hats and armour, set prices on a 4-shelf stall for NPC customers, and a market board where prices rise and fall','Online 2-player co-op with 6-letter room codes on Unity Relay and Netcode for GameObjects, built to work on Huawei phones without Google Play services','Mobile touch controls the player can move and resize, multiple save slots, intro cutscene, and all pixel art, UI, chiptune music and SFX made for the game','Unity 6, URP 2D, C#, new Input System, Android IL2CPP ARM64'],
+  shots:[['slime-coop','Online co-op in the dungeon, on a phone'],['slime-market','The Market Board: loot prices change between trips'],['slime-home','The Sewer hub and your Slime Home']]},
+ {id:'jiro',name:'Jiro: Whiskerbound Odyssey',c:'#2fa36b',mark:'J',icon:true,more:true,link:'https://whisker-w0rks.itch.io/jiro-whiskerbound-odyssey',tags:[['Best Project Award','hl'],['Final year project · team of 3'],['3D action-adventure']],
+  hook:'Jiro the cat is lured by a rat into a forest trap and lands in a strange new world. Now he must save the cat world and find his way home.',
+  built:['First-person cat parkour: sprint, crouch, slide, wall run and wall jump','Combat with a basic attack and a sweep attack, plus damage numbers on enemies','Themed island worlds to explore: ice, cherry blossom, autumn, a temple and a music shrine, linked by portals','Made in Unity with C#; won the Best Project Award at the UniKL MIIT FYP Innovation Showcase'],shots:[['jiro-music-shrine','The music shrine'],['jiro-village','Cat village in the blossom forest'],['jiro-ice-arch','The ice world']]},
+ {id:'myso',name:'Move Your Stuff Out!!',c:'#ff8a3d',mark:'M',icon:true,more:true,link:'https://azrie-sandwich.itch.io/move-your-stuff-out',tags:[['Arcade','hl'],['Movement mechanics']],
+  hook:'A fast arcade game about proving nothing is impossible: a hero with no legs zips around on a ball under his hips, racing the clock to toss furniture into the recycle zone.',
+  built:['Ball-riding movement that zips around fast','Speed boost for bursts across the map','Grappling hook to reach and grab furniture','Race-the-clock loop: collect furniture and toss it into the recycle zone'],shots:[['myso-trailer-poster','Talk to Jeff to start the job'],['myso-speedboost-poster','Speed Boost through the city'],['myso-grapple-poster','Grappling Hook in action']]}
+];
+const card=(g,unity)=>`
+<article class="game" id="${g.id}" style="--c:${g.c}">
+ <div class="ghead">${unity&&!g.icon?`<span class="mark">${esc(g.mark)}</span>`:`<img src="img/${g.id}-icon.jpg" alt="${esc(g.name)} icon"${g.pixel?' class="px"':''}>`}<div><h3>${g.more?`<a href="#${g.id}-more" class="tlink">${esc(g.name)}</a>`:esc(g.name)}</h3><div class="tags">${g.tags.map(t=>`<span class="tag ${t[1]||''}">${esc(t[0])}</span>`).join('')}</div></div>
+ ${unity&&!g.link?'<span class="tag" style="justify-self:end">Android · Huawei</span>':`<a class="btn" href="${unity?g.link:'https://www.roblox.com/games/'+g.place}" target="_blank" rel="noopener">Play on ${unity?'itch.io':'Roblox'} ↗</a>`}</div>
+ <div class="gbody${g.shots.length?'':' one'}"><div class="built"><p class="hook">${esc(g.hook)}</p><h4>${unity?'Highlights':'What I built'}</h4><ul>${g.built.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>${g.more?`<a class="btn go more" href="#${g.id}-more">See all pictures &amp; videos →</a>`:''}</div>
+ ${g.shots.length?`<div class="gal">${g.shots.map(s=>`<figure${g.pixel?' class="px"':''}><img src="img/${s[0]}.jpg" alt="${esc(s[1])}" loading="lazy"><figcaption>${esc(s[1])}</figcaption></figure>`).join('')}</div>`:''}</div>
+</article>`;
+document.getElementById('gamelist').innerHTML=G.map(g=>card(g,false)).join('');
+document.getElementById('unitylist').innerHTML=U.map(g=>card(g,true)).join('');
+const tabs=document.querySelectorAll('.tab'),panels={roblox:document.getElementById('gamelist'),unity:document.getElementById('unitylist')};
+const ttl=document.getElementById('plat-t'),sub=document.getElementById('plat-s');
+const TXT={roblox:['Released Roblox games','Each game is live on Roblox: hit Play to try it and see its real visits and ratings.'],unity:['Unity games','Where I started, in Unity and C#: movement mechanics, physics-based motion and traversal.']};
+function show(p,scroll){tabs.forEach(t=>{const on=t.dataset.p===p;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});for(const k in panels)panels[k].hidden=k!==p;ttl.textContent=TXT[p][0];sub.textContent=TXT[p][1];if(scroll)document.getElementById('games').scrollIntoView({behavior:'smooth'})}
+tabs.forEach(t=>t.addEventListener('click',()=>{show(t.dataset.p,false);try{history.replaceState(null,'','#'+t.dataset.p)}catch(e){}}));
+function route(){const h=location.hash.slice(1);if(h.endsWith('-more')&&DETAIL[h.slice(0,-5)]){show('unity',false);openDetail(h.slice(0,-5));return}closeDetail();if(U.some(u=>u.id===h)){show('unity',false);const el=document.getElementById(h);if(el)el.scrollIntoView();}else if(h==='unity')show('unity',true);else if(h==='roblox')show('roblox',true);else if(G.some(g=>g.id===h)){show('roblox',false)}}
+window.addEventListener('hashchange',()=>route());
+const S='slime/',P=(f,c,o)=>Object.assign({t:'img',src:S+f,cap:c,px:true},o||{});
+const DETAIL={
+ myso:{logo:'img/myso-logo.jpg',c:'#ff8a3d',link:'https://azrie-sandwich.itch.io/move-your-stuff-out',
+  intro:'Move Your Stuff Out!! is a fast-paced arcade game about proving that nothing is impossible. You play as a disabled person with no legs, using a ball under your hips to zip around. Race against the clock to grab furniture and toss it into the recycle zone. Be faster than anyone else, and show that willpower moves faster than legs.',
+  sec:[
+   {h:'Trailer',items:[{t:'vid',src:'media/myso-trailer.mp4',poster:'img/myso-trailer-poster.jpg',cap:'Game trailer',wide:true}]},
+   {h:'Game mechanics',p:'Two upgrades bought with the money you earn from recycling.',items:[{t:'vid',src:'media/myso-speedboost.mp4',poster:'img/myso-speedboost-poster.jpg',cap:'Speed Boost (press G)'},{t:'vid',src:'media/myso-grapple.mp4',poster:'img/myso-grapple-poster.jpg',cap:'Grappling Hook (press F)'}]},
+   {h:'How to play',items:[{t:'img',src:'img/myso-guide.jpg',cap:'Guide: talk to Jeff, recycle items, beat the time limit, upgrade, reach a score of 20'}]},
+   {h:'Map',p:'A small city with a parking lot, streets, apartment blocks and the dump where the furniture goes.',items:[{t:'img',src:'img/myso-map.jpg',cap:'Map from above'},{t:'img',src:'img/myso-parking.jpg',cap:'Parking lot and gate'},{t:'img',src:'img/myso-street.jpg',cap:'City street'},{t:'img',src:'img/myso-dump.jpg',cap:'The dump'}]}
+  ]},
+ jiro:{logo:'img/jiro-icon.jpg',c:'#2fa36b',link:'https://whisker-w0rks.itch.io/jiro-whiskerbound-odyssey',
+  intro:'Jiro: Whiskerbound Odyssey is a 3D action-adventure game about a cat who yearns for freedom from his owner. One day, Jiro is lured by a rat into the forest, where he falls into a trap and is transported to a strange new world. Now Jiro must find a way to save the cat world and return home. Our final year project, winner of the Best Project Award at UniKL MIIT.',
+  sec:[
+   {h:'Trailer',items:[{t:'vid',src:'media/jiro-trailer.mp4',poster:'img/jiro-trailer-poster.jpg',cap:'Game trailer',wide:true}]},
+   {h:'Movement',p:'A fast, flowing movement kit built for a nimble cat.',items:[{t:'vid',src:'media/jiro-sprint.mp4',poster:'img/jiro-sprint-poster.jpg',cap:'Sprint'},{t:'vid',src:'media/jiro-crouch.mp4',poster:'img/jiro-crouch-poster.jpg',cap:'Crouch'},{t:'vid',src:'media/jiro-slide.mp4',poster:'img/jiro-slide-poster.jpg',cap:'Slide'},{t:'vid',src:'media/jiro-wallrun.mp4',poster:'img/jiro-wallrun-poster.jpg',cap:'Wall run'},{t:'vid',src:'media/jiro-walljump.mp4',poster:'img/jiro-walljump-poster.jpg',cap:'Wall jump'}]},
+   {h:'Attack',items:[{t:'vid',src:'media/jiro-attack.mp4',poster:'img/jiro-attack-poster.jpg',cap:'Basic attack'},{t:'vid',src:'media/jiro-sweep.mp4',poster:'img/jiro-sweep-poster.jpg',cap:'Sweep attack'}]},
+   {h:'Map',p:'Floating island worlds, each with its own theme.',items:[{t:'img',src:'img/jiro-map-ice-aerial.jpg',cap:'Ice world from above'},{t:'img',src:'img/jiro-map-ice-night.jpg',cap:'Ice island at night'},{t:'img',src:'img/jiro-map-blossom.jpg',cap:'Cherry blossom island'},{t:'img',src:'img/jiro-map-autumn.jpg',cap:'Autumn island'},{t:'img',src:'img/jiro-ice-arch.jpg',cap:'The ice arch'},{t:'img',src:'img/jiro-village.jpg',cap:'Cat village'},{t:'img',src:'img/jiro-music-shrine.jpg',cap:'Music shrine'},{t:'img',src:'img/jiro-temple.jpg',cap:'Temple courtyard'}]}
+  ]},
+ slime:{logo:S+'01_logo.png',px:true,c:'#8b5cf6',dark:true,
+  intro:'Slimecast is a 2D pixel-art mobile action game made in Unity for the UMPSA x Huawei mobile game competition 2026. You play a small slime wizard who lives in the Sewer, a hub town under the city. Dive into dungeons, fight with elemental magic, suck up loot with a vacuum, then come home to craft, sell your loot at your own market stall and upgrade your slime.',
+  sec:[
+   {h:'The slime',p:'Seven forms: Normal plus Fire, Thunder, Ice, Dark, Light and Earth. You carry two into each run and switch between them.',items:[P('03_slime_hop.gif','Hop'),P('04_slime_attack.gif','Spit attack'),P('05_thunder_slime_attack.gif','Thunder form attack'),P('06_element_forms.png','All element forms and their attacks',{wide:true}),P('07_element_cards.png','Element cards',{wide:true})]},
+   {h:'The Sewer hub',p:'Craft gear, set prices on your stall, watch the market and spend your coins.',items:[P('08_sewer_hub.png','Sewer hub'),P('09_market_street_npcs.png','Market street with NPC customers',{wide:true}),P('10_player_stall.png','Your 4-shelf market stall'),P('11_market_board_ui.png','Market Board: prices rise and fall'),P('12_art_shop_carrot.gif','Art Shop: Carrot repaints your slime'),P('13_slime_statue_seido.png','Slime Statue (Seido): upgrade elements'),P('14_slime_home.png','Slime Home')]},
+   {h:'Dungeon',p:'Six floors of hand-designed rooms in random order, ending with a two-phase Queen Bat boss.',items:[P('15_dungeon_room.png','Dungeon room'),P('16_dungeon_room_layouts.jpg','Room layouts',{px:false}),P('17_enemies.png','Enemies'),P('18_bat_enemy.gif','Bat enemy'),P('19_queen_bat_boss_frames.png','Queen Bat boss frames',{wide:true})]},
+   {h:'Gear, training & controls',items:[P('20_hats.png','Craftable hats'),P('21_training_grounds.png','Training grounds',{wide:true}),P('22_mobile_controls.png','Mobile controls you can move and resize')]},
+   {h:'Story & co-op',items:[P('23_intro_cutscene_storyboard.png','Intro cutscene storyboard',{px:false}),P('24_loading_screen.gif','Loading screen'),P('25_online_coop_dungeon.png','Online 2-player co-op (in-editor test)')]}
+  ]}
+};
+const dt=document.getElementById('detail'),dtb=document.getElementById('dt-body');
+function media(m){return m.t==='vid'?`<figure class="dm${m.wide?' wide':''}"><video controls playsinline preload="metadata" poster="${m.poster}" src="${m.src}"></video><figcaption>${esc(m.cap)}</figcaption></figure>`:`<figure class="dm zoom${m.wide?' wide':''}${m.px?' pxd':''}"><img src="${m.src}" alt="${esc(m.cap)}" loading="lazy"><figcaption>${esc(m.cap)}</figcaption></figure>`}
+function openDetail(id){const g=U.find(u=>u.id===id),d=DETAIL[id];if(!g||!d)return;
+ document.getElementById('dt-name').textContent=g.name;document.getElementById('dt-back').setAttribute('href','#'+id);
+ dtb.style.setProperty('--c',d.c);
+ dtb.innerHTML=`<header class="dhero${d.dark?' dark':''}"><img class="dlogo${d.px?' pxd':''}" src="${d.logo}" alt="${esc(g.name)} logo"><div><h2 id="dt-title">${esc(g.name)}</h2><div class="tags">${g.tags.map(t=>`<span class="tag ${t[1]||''}">${esc(t[0])}</span>`).join('')}</div><p>${esc(d.intro)}</p>${d.link?`<a class="btn go" href="${d.link}" target="_blank" rel="noopener">Play on itch.io ↗</a>`:''}</div></header>`+
+ d.sec.map(x=>`<section class="dsec"><h3>${esc(x.h)}</h3>${x.p?`<p>${esc(x.p)}</p>`:''}<div class="dgrid">${x.items.map(media).join('')}</div></section>`).join('');
+ dt.hidden=false;dt.scrollTop=0;document.body.style.overflow='hidden';}
+function closeDetail(){if(dt.hidden)return;dt.querySelectorAll('video').forEach(v=>v.pause());dt.hidden=true;document.body.style.overflow='';}
+const pos=[[2,6,-8],[52,0,7],[30,30,-2],[0,52,6],[55,50,-9]];
+document.getElementById('stickers').innerHTML=G.map((g,i)=>`<a href="#${g.id}" title="${esc(g.name)}"><img src="img/${g.id}-icon.jpg" alt="${esc(g.name)}"></a>`).join('');
+const lb=document.getElementById('lb'),li=document.getElementById('lbi'),lc=document.getElementById('lbc');
+route();
+document.addEventListener('click',e=>{const f=e.target.closest('.gal figure,.cert,.dm.zoom');if(f){const im=f.querySelector('img');li.src=im.src;li.alt=im.alt;lc.textContent=im.alt;lb.hidden=false}});
+lb.addEventListener('click',()=>{lb.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!lb.hidden){lb.hidden=true}else if(!dt.hidden){location.hash=document.getElementById('dt-back').getAttribute('href')}});
+}
+</script>
+
+</body>
+</html>
