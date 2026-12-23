@@ -148,6 +148,7 @@ h1 span{color:var(--acc)}
 .dhero.dark{background:#12121a;color:#f2f2f5}.dhero.dark p,.dhero.dark .tag{color:#b9b9c6}.dhero.dark .tag.hl{color:#fff}
 .dlogo[src*="jiro"]{max-height:220px}
 .dlogo{width:100%;max-height:320px;background:#fff;object-fit:contain;border-radius:10px}
+.dhero.dark .dlogo{background:transparent}
 .dhero h2{font-size:clamp(30px,4vw,46px);margin:0 0 6px;line-height:1.05}
 .dhero p{margin:16px 0 20px;color:var(--mute)}
 .dsec{border-top:1px solid var(--line);padding-top:28px;margin-bottom:48px}
@@ -202,7 +203,7 @@ h1 span{color:var(--acc)}
 <main class="band" id="games">
   <div class="wrap">
     <div class="tabs" role="tablist" aria-label="Choose engine">
-      <button class="tab on" role="tab" aria-selected="true" data-p="roblox"><span class="ti r">R</span>Roblox<small>5 games</small></button>
+      <button class="tab on" role="tab" aria-selected="true" data-p="roblox"><span class="ti r">R</span>Roblox<small>6 games</small></button>
       <button class="tab" role="tab" aria-selected="false" data-p="unity"><span class="ti u">U</span>Unity<small>3 games</small></button>
     </div>
     <div class="sec-h"><h2 id="plat-t">Released Roblox games</h2><p id="plat-s">Each game is live on Roblox: hit Play to try it and see its real visits and ratings.</p></div>
@@ -284,6 +285,10 @@ h1 span{color:var(--acc)}
 <script>
 {
 const G=[
+ {id:'eb',name:'Emberblade',c:'#e8541c',place:121219415402110,more:true,tags:[['Solo','hl'],['Action RPG'],['Solo or party of up to 4']],
+  hook:'A story-driven action RPG: wake from a strange dream, take up the Emberheart blade and fight through 8 chapters of bosses, waves and adventure, alone or with friends.',
+  built:['Combo combat with air juggles, dodge, guard and lock-on; 3 weapon types (sword, shield, wand), 22 weapons and 6 drive forms','10 spells across 5 elements, and enemies that answer back: anti-air attacks, dodging out of spells, punishing casters','8 story chapters with cutscenes and puzzles, 8 bosses whose phases change the rules (break blades, ring bells, put out lamps), plus Boss Rush','Wave mode (5 maps × 20 waves) and Endless with 19 boons, parties of up to 4 with team combos, 4 difficulties','63 skills in skill trees, Forge, daily quests, character creator with armour sets, Robux shop, and PC, phone and controller layouts'],
+  shots:[['eb-twin','Twin blade combo in Wave mode'],['eb-isolde','Boss: Captain Isolde'],['eb-party','A party of three: sword, shield and wand']]},
  {id:'vg',name:'Ventura Goolee: Puzzle Park Tycoon',c:'#7b4dff',place:111488127190845,tags:[['Solo','hl'],['Goolee internship'],['Puzzle tycoon']],
   hook:'Build your own theme park by solving Goolee puzzles. Six puzzle attractions based on real Goolee products earn the coins that grow your island.',
   built:['Park building: path grid, item placing, island expansion and rideable rides (Ferris wheel, coaster, drop tower)','NPC visitors who arrive by water taxi, walk the paths, use rides and stalls, show moods and pay the owner','Six puzzle attractions (Classic, Maze, Wall, Robo, MCO, Aqua) with race-a-friend and 1–4 player team modes','Rebirth, offline earnings, quests, eggs and critters, global leaderboards, live configs with A/B tests','A day/night cycle with weather, boats between islands, and a Studio tool that films the trailer automatically'],
@@ -332,10 +337,21 @@ const ttl=document.getElementById('plat-t'),sub=document.getElementById('plat-s'
 const TXT={roblox:['Released Roblox games','Each game is live on Roblox: hit Play to try it and see its real visits and ratings.'],unity:['Unity games','Where I started, in Unity and C#: movement mechanics, physics-based motion and traversal.']};
 function show(p,scroll){tabs.forEach(t=>{const on=t.dataset.p===p;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});for(const k in panels)panels[k].hidden=k!==p;ttl.textContent=TXT[p][0];sub.textContent=TXT[p][1];if(scroll)document.getElementById('games').scrollIntoView({behavior:'smooth'})}
 tabs.forEach(t=>t.addEventListener('click',()=>{show(t.dataset.p,false);try{history.replaceState(null,'','#'+t.dataset.p)}catch(e){}}));
-function route(){const h=location.hash.slice(1);if(h.endsWith('-more')&&DETAIL[h.slice(0,-5)]){show('unity',false);openDetail(h.slice(0,-5));return}closeDetail();if(U.some(u=>u.id===h)){show('unity',false);const el=document.getElementById(h);if(el)el.scrollIntoView();}else if(h==='unity')show('unity',true);else if(h==='roblox')show('roblox',true);else if(G.some(g=>g.id===h)){show('roblox',false)}}
+function route(){const h=location.hash.slice(1);if(h.endsWith('-more')&&DETAIL[h.slice(0,-5)]){show(G.some(g=>g.id===h.slice(0,-5))?'roblox':'unity',false);openDetail(h.slice(0,-5));return}closeDetail();if(U.some(u=>u.id===h)){show('unity',false);const el=document.getElementById(h);if(el)el.scrollIntoView();}else if(h==='unity')show('unity',true);else if(h==='roblox')show('roblox',true);else if(G.some(g=>g.id===h)){show('roblox',false)}}
 window.addEventListener('hashchange',()=>route());
 const S='slime/',P=(f,c,o)=>Object.assign({t:'img',src:S+f,cap:c,px:true},o||{});
 const DETAIL={
+ eb:{logo:'img/eb-logo.jpg',c:'#e8541c',dark:true,link:'https://www.roblox.com/games/121219415402110',
+  intro:'Emberblade is an action RPG on Roblox. A young knight wakes from a dream of an ember and a voice that says “come and find me”, takes up the Emberheart blade and sets out across bell towers, foundries, shores and lamp-lit towns. Play the story alone or in a party of up to 4, take on bosses whose phases change the rules, or hold out in Wave and Endless mode. I built the whole game myself in Roblox Studio and Luau, from combat and enemy AI to the story, menus and saving.',
+  sec:[
+   {h:'Key art',items:[{t:'img',src:'img/eb-cover.jpg',cap:'Painted key art: the hero against the Lamplighter',wide:true},{t:'img',src:'img/eb-cover-party.jpg',cap:'Sword, shield and wand heroes in front of the Bell King',wide:true}]},
+   {h:'Weapons & drive forms',p:'Three weapon types with their own combos, and six drive forms that power them up.',items:[{t:'vid',src:'media/eb-weapons.mp4',poster:'img/eb-weapons-poster.jpg',cap:'Switching weapons and drive forms in a fight',wide:true}]},
+   {h:'Combat',p:'Ground and air combos, dodge, guard and lock-on, plus 10 spells across fire, frost, wind, earth and lightning.',items:[{t:'img',src:'img/eb-hero.jpg',cap:'The hero with the Emberheart blade'},{t:'img',src:'img/eb-twin.jpg',cap:'Twin blade combo'},{t:'img',src:'img/eb-thunder.jpg',cap:'Thunder spell on a group of enemies'},{t:'img',src:'img/eb-drive.jpg',cap:'Drive form: Twin Fang'}]},
+   {h:'Bosses',p:'Eight bosses. At 60% and 27% health each one changes the rules with an objective, like ringing bells in the right order or putting out lamps.',items:[{t:'img',src:'img/eb-bellking.jpg',cap:'Bell King'},{t:'img',src:'img/eb-isolde.jpg',cap:'Captain Isolde'},{t:'img',src:'img/eb-lamplighter.jpg',cap:'The Lamplighter'},{t:'img',src:'img/eb-rootmother.jpg',cap:'Rootmother'},{t:'img',src:'img/eb-emberhorn.jpg',cap:'Emberhorn'},{t:'img',src:'img/eb-phase.jpg',cap:'A phase objective: repeat the bells'}]},
+   {h:'Party & lobby',p:'Play with up to 4 friends and use team combos. The lobby is the hub for story, boss fights and wave runs.',items:[{t:'img',src:'img/eb-party.jpg',cap:'A party of three'},{t:'img',src:'img/eb-lobby.jpg',cap:'The lobby'},{t:'img',src:'img/eb-lobby-above.jpg',cap:'The lobby from above'},{t:'img',src:'img/eb-title.jpg',cap:'Title screen'}]},
+   {h:'Progression & menus',p:'63 skills across a main tree and one tree per weapon, a Forge to upgrade weapons, daily quests and a Robux shop.',items:[{t:'img',src:'img/eb-skills.jpg',cap:'Skill tree'},{t:'img',src:'img/eb-forge.jpg',cap:'Forge'},{t:'img',src:'img/eb-journal.jpg',cap:'Journal and daily quests'},{t:'img',src:'img/eb-shop.jpg',cap:'Robux shop'}]},
+   {h:'Phone',p:'Separate layouts for computer, phone and controller.',items:[{t:'img',src:'img/eb-phone.jpg',cap:'Phone layout with touch buttons',wide:true}]}
+  ]},
  myso:{logo:'img/myso-logo.jpg',c:'#ff8a3d',link:'https://azrie-sandwich.itch.io/move-your-stuff-out',
   intro:'Move Your Stuff Out!! is a fast-paced arcade game about proving that nothing is impossible. You play as a disabled person with no legs, using a ball under your hips to zip around. Race against the clock to grab furniture and toss it into the recycle zone. Be faster than anyone else, and show that willpower moves faster than legs.',
   sec:[
@@ -364,10 +380,10 @@ const DETAIL={
 };
 const dt=document.getElementById('detail'),dtb=document.getElementById('dt-body');
 function media(m){return m.t==='vid'?`<figure class="dm${m.wide?' wide':''}"><video controls playsinline preload="metadata" poster="${m.poster}" src="${m.src}"></video><figcaption>${esc(m.cap)}</figcaption></figure>`:`<figure class="dm zoom${m.wide?' wide':''}${m.px?' pxd':''}"><img src="${m.src}" alt="${esc(m.cap)}" loading="lazy"><figcaption>${esc(m.cap)}</figcaption></figure>`}
-function openDetail(id){const g=U.find(u=>u.id===id),d=DETAIL[id];if(!g||!d)return;
+function openDetail(id){const g=U.find(u=>u.id===id)||G.find(u=>u.id===id),d=DETAIL[id];if(!g||!d)return;
  document.getElementById('dt-name').textContent=g.name;document.getElementById('dt-back').setAttribute('href','#'+id);
  dtb.style.setProperty('--c',d.c);
- dtb.innerHTML=`<header class="dhero${d.dark?' dark':''}"><img class="dlogo${d.px?' pxd':''}" src="${d.logo}" alt="${esc(g.name)} logo"><div><h2 id="dt-title">${esc(g.name)}</h2><div class="tags">${g.tags.map(t=>`<span class="tag ${t[1]||''}">${esc(t[0])}</span>`).join('')}</div><p>${esc(d.intro)}</p>${d.link?`<a class="btn go" href="${d.link}" target="_blank" rel="noopener">Play on itch.io ↗</a>`:''}</div></header>`+
+ dtb.innerHTML=`<header class="dhero${d.dark?' dark':''}"><img class="dlogo${d.px?' pxd':''}" src="${d.logo}" alt="${esc(g.name)} logo"><div><h2 id="dt-title">${esc(g.name)}</h2><div class="tags">${g.tags.map(t=>`<span class="tag ${t[1]||''}">${esc(t[0])}</span>`).join('')}</div><p>${esc(d.intro)}</p>${d.link?`<a class="btn go" href="${d.link}" target="_blank" rel="noopener">Play on ${d.link.includes('roblox')?'Roblox':'itch.io'} ↗</a>`:''}</div></header>`+
  d.sec.map(x=>`<section class="dsec"><h3>${esc(x.h)}</h3>${x.p?`<p>${esc(x.p)}</p>`:''}<div class="dgrid">${x.items.map(media).join('')}</div></section>`).join('');
  dt.hidden=false;dt.scrollTop=0;document.body.style.overflow='hidden';}
 function closeDetail(){if(dt.hidden)return;dt.querySelectorAll('video').forEach(v=>v.pause());dt.hidden=true;document.body.style.overflow='';}
